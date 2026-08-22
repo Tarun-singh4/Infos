@@ -1,5 +1,3 @@
-import type { Project } from "@/types/content";
-
 export const projects: Project[] = [
   {
     id: "REPLACE_ME_project-one",
@@ -17,5 +15,19 @@ export const projects: Project[] = [
     thumbnail: "/assets/projects/PROJECT_IMAGE_01.jpg",
     gallery: ["/assets/projects/PROJECT_IMAGE_01.jpg"],
     featured: true,
+  },
+  {
+    id: "REPLACE_ME_project-two",
+    title: "REPLACE_ME_PROJECT_TITLE_2",
+    tagline: "REPLACE_ME_ONE_LINE_HOOK_2",
+    description: "REPLACE_ME_FULL_DESCRIPTION_2",
+    problem: "REPLACE_ME_WHAT_PROBLEM_THIS_SOLVES_2",
+    solution: "REPLACE_ME_HOW_YOU_SOLVED_IT_2",
+    technologies: ["REPLACE_ME_TECH_1", "REPLACE_ME_TECH_2"],
+    myRole: "REPLACE_ME_YOUR_ROLE_2",
+    githubUrl: "https://github.com/REPLACE_ME/REPLACE_ME_REPO_2",
+    thumbnail: "/assets/projects/PROJECT_IMAGE_02.jpg",
+    gallery: ["/assets/projects/PROJECT_IMAGE_02.jpg"],
+    featured: false,
   },
 ];

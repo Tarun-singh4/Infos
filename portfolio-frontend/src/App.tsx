@@ -9,6 +9,8 @@ import PlaygroundScene from "@/scenes/Playground/PlaygroundScene";
 import AICoreScene from "@/scenes/AICore/AICoreScene";
 import ContactHubScene from "@/scenes/ContactHub/ContactHubScene";
 import NotFoundScene from "@/scenes/NotFound/NotFoundScene";
+import ProjectRoomScene from "@/scenes/Lab/ProjectRoomScene";
+
 
 export default function App() {
   return (
@@ -24,6 +26,8 @@ export default function App() {
         <Route path="/ai-core" element={<AICoreScene />} />
         <Route path="/contact" element={<ContactHubScene />} />
         <Route path="*" element={<NotFoundScene />} />
+        <Route path="/lab" element={<LabScene />} />
+        <Route path="/lab/:id" element={<ProjectRoomScene />} />
       </Routes>
     </BrowserRouter>
   );
