@@ -4,6 +4,8 @@ import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import { env } from "./config/env.js";
 import healthRoutes from "./routes/health.routes.js";
+import aiRoutes from "./routes/ai.routes.js";
+import contactRoutes from "./routes/contact.routes.js";
 
 export function createApp() {
   const app = express();
@@ -19,6 +21,9 @@ export function createApp() {
   app.use(cookieParser());
 
   app.use("/api/health", healthRoutes);
+  app.use("/api/ai", aiRoutes);
+  app.use("/api/contact", contactRoutes);
+
 
   app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
     console.error(err);
