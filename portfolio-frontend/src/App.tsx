@@ -16,7 +16,7 @@ import NotFoundScene from "@/scenes/NotFound/NotFoundScene";
 import AdminLoginScene from "@/scenes/Admin/AdminLoginScene";
 import AdminDashboardScene from "@/scenes/Admin/AdminDashboardScene";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-
+import { PageTransition } from "@/components/layout/PageTransition";
 export default function App() {
   return (
     <SoundProvider>
@@ -25,6 +25,7 @@ export default function App() {
         <AccessibleNav />
         <SoundToggle />
         <SiteFooter />
+        <PageTransition>
         <Routes>
           <Route path="/" element={<MapScene />} />
           <Route path="/origin" element={<OriginScene />} />
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/admin/login" element={<AdminLoginScene />} />
           <Route path="/admin" element={<AdminDashboardScene />} />
         </Routes>
+        </PageTransition>
       </BrowserRouter>
     </SoundProvider>
   );

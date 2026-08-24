@@ -1,7 +1,12 @@
 import { Link, useParams } from "react-router-dom";
 import { projects } from "@/data/projects";
 import { ImageWithFallback } from "@/components/media/ImageWithFallback";
+import { Suspense, lazy } from "react";
 
+
+const ProjectCenterpiece = lazy(() =>
+  import("@/components/three/ProjectCenterpiece").then((m) => ({ default: m.ProjectCenterpiece }))
+);
 export default function ProjectRoomScene() {
   const { id } = useParams<{ id: string }>();
   const project = projects.find((p) => p.id === id);
@@ -37,12 +42,21 @@ export default function ProjectRoomScene() {
           <p className="text-base-muted text-lg">{project.tagline}</p>
         </div>
 
-        <ImageWithFallback
-          src={project.thumbnail}
-          alt={`${project.title} preview`}
-          fallbackLabel="Project preview"
-          className="w-full aspect-video object-cover mb-10 border border-base-surface"
-        />
+      {project.featured ? (
+  <div className="mb-10">
+    <Suspense fallback={<div className="w-full aspect-video bg-base-surface" />}>
+      <ProjectCenterpiece />
+    </Suspense>
+    <p className="text-xs text-base-muted mt-2">Move your pointer over the shape above.</p>
+  </div>
+) : (
+  <ImageWithFallback
+    src={project.thumbnail}
+    alt={`${project.title} preview`}
+    fallbackLabel="Project preview"
+    className="w-full aspect-video object-cover mb-10 border border-base-surface"
+  />
+)}
 
         <div className="flex flex-wrap gap-4 mb-10 text-sm">
           {project.githubUrl && (

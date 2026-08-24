@@ -27,7 +27,19 @@ html, body {
   padding: 0;
 }
 
-.custom-cursor-active,
+/* .custom-cursor-active,
 .custom-cursor-active * {
   cursor: none !important;
+} */
+/* 
+html.custom-cursor-active {
+  cursor: none;
 }
+
+html.custom-cursor-active a,
+html.custom-cursor-active button,
+html.custom-cursor-active input,
+html.custom-cursor-active textarea,
+html.custom-cursor-active [role="tab"] {
+  cursor: none;
+} */

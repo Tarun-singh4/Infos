@@ -1,8 +1,12 @@
 import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { timeline } from "@/data/timeline";
 import { experience } from "@/data/experience";
 import type { TimelineMilestone } from "@/types/content";
 
+gsap.registerPlugin(ScrollTrigger);
 const categoryLabel: Record<TimelineMilestone["category"], string> = {
   education: "Education",
   project: "Project",
@@ -12,6 +16,38 @@ const categoryLabel: Record<TimelineMilestone["category"], string> = {
 };
 
 export default function JourneyScene() {
+
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || !listRef.current) return;
+
+    const items = listRef.current.querySelectorAll("li");
+    const triggers = Array.from(items).map((item) =>
+      gsap.fromTo(
+        item,
+        { opacity: 0, x: -12 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.5,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: item,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      )
+    );
+
+    return () => {
+      triggers.forEach((t) => t.scrollTrigger?.kill());
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
+  }, []);
+
   return (
     <main className="min-h-screen bg-base-bg text-base-text font-body pt-20 pb-24 px-6">
       <div className="max-w-2xl mx-auto">
@@ -26,7 +62,7 @@ export default function JourneyScene() {
         <p className="text-base-muted mb-12">The path so far.</p>
 
         {timeline.length > 0 && (
-          <ol className="relative border-l border-base-surface ml-1.5">
+          <ol ref={listRef} className="relative border-l border-base-surface ml-1.5">
             {timeline.map((milestone) => (
               <li key={milestone.id} className="relative pl-8 pb-10 last:pb-0">
                 <span
