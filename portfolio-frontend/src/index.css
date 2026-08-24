@@ -26,3 +26,8 @@ html, body {
   margin: 0;
   padding: 0;
 }
+
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}

@@ -13,6 +13,9 @@ import PlaygroundScene from "@/scenes/Playground/PlaygroundScene";
 import AICoreScene from "@/scenes/AICore/AICoreScene";
 import ContactHubScene from "@/scenes/ContactHub/ContactHubScene";
 import NotFoundScene from "@/scenes/NotFound/NotFoundScene";
+import AdminLoginScene from "@/scenes/Admin/AdminLoginScene";
+import AdminDashboardScene from "@/scenes/Admin/AdminDashboardScene";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 
 export default function App() {
   return (
@@ -21,6 +24,7 @@ export default function App() {
         <CustomCursor />
         <AccessibleNav />
         <SoundToggle />
+        <SiteFooter />
         <Routes>
           <Route path="/" element={<MapScene />} />
           <Route path="/origin" element={<OriginScene />} />
@@ -32,6 +36,8 @@ export default function App() {
           <Route path="/ai-core" element={<AICoreScene />} />
           <Route path="/contact" element={<ContactHubScene />} />
           <Route path="*" element={<NotFoundScene />} />
+          <Route path="/admin/login" element={<AdminLoginScene />} />
+          <Route path="/admin" element={<AdminDashboardScene />} />
         </Routes>
       </BrowserRouter>
     </SoundProvider>

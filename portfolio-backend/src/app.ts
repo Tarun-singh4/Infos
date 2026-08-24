@@ -6,6 +6,8 @@ import { env } from "./config/env.js";
 import healthRoutes from "./routes/health.routes.js";
 import aiRoutes from "./routes/ai.routes.js";
 import contactRoutes from "./routes/contact.routes.js";
+import authRoutes from "./routes/auth.routes.js";
+import adminRoutes from "./routes/admin.routes.js";
 
 export function createApp() {
   const app = express();
@@ -14,7 +16,7 @@ export function createApp() {
   app.use(
     cors({
       origin: env.frontendOrigin,
-      credentials: true,
+      credentials: true, // required so the admin session cookie is sent/received
     })
   );
   app.use(express.json());
@@ -23,7 +25,8 @@ export function createApp() {
   app.use("/api/health", healthRoutes);
   app.use("/api/ai", aiRoutes);
   app.use("/api/contact", contactRoutes);
-
+  app.use("/api/auth", authRoutes);
+  app.use("/api/admin", adminRoutes);
 
   app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
     console.error(err);
