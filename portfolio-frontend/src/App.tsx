@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AccessibleNav } from "@/components/navigation/AccessibleNav";
-import { SoundProvider } from "@/hooks/useSound";
+//import { useSound } from "@/hooks/useSound";
+import { SoundProvider } from "@/context/SoundContext";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { CustomCursor } from "@/components/cursor/CustomCursor";
 import MapScene from "@/scenes/Map/MapScene";

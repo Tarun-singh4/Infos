@@ -45,10 +45,10 @@ html, body {
   left: 1rem;
   top: 1rem;
 }
-.custom-cursor-active,
+/* .custom-cursor-active,
 .custom-cursor-active * {
   cursor: none !important;
-} 
+}  */
 /*  
 html.custom-cursor-active {
   cursor: none;

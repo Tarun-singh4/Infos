@@ -1,11 +1,6 @@
-import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
+import { useState, useCallback, type ReactNode } from "react";
+import { SoundContext } from "./sound-context";
 
-interface SoundContextValue {
-  enabled: boolean;
-  toggle: () => void;
-}
-
-const SoundContext = createContext<SoundContextValue | null>(null);
 const STORAGE_KEY = "portfolio:sound-enabled";
 
 function readInitial(): boolean {
@@ -32,10 +27,4 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return <SoundContext.Provider value={{ enabled, toggle }}>{children}</SoundContext.Provider>;
-}
-
-export function useSound() {
-  const ctx = useContext(SoundContext);
-  if (!ctx) throw new Error("useSound must be used within a SoundProvider");
-  return ctx;
 }

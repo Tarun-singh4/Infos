@@ -2,15 +2,16 @@ import { useEffect, useRef, useState } from "react";
 
 export function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
-  const [enabled, setEnabled] = useState(false);
   const hoveringRef = useRef(false);
-
-  useEffect(() => {
+  const [enabled] = useState(() => {
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (isTouch || prefersReducedMotion) return;
+    return !isTouch && !prefersReducedMotion;
+  });
 
-    setEnabled(true);
+  useEffect(() => {
+    if (!enabled) return;
+
     document.documentElement.classList.add("custom-cursor-active");
 
     function applyPosition(x: number, y: number) {
@@ -30,10 +31,10 @@ export function CustomCursor() {
 
     window.addEventListener("mousemove", handleMove);
     return () => {
-  window.removeEventListener("mousemove", handleMove);
-  document.documentElement.classList.remove("custom-cursor-active");
-};
-  }, []);
+      window.removeEventListener("mousemove", handleMove);
+      document.documentElement.classList.remove("custom-cursor-active");
+    };
+  }, [enabled]);
 
   if (!enabled) return null;
 
