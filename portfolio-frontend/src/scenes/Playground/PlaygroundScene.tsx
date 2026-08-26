@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { experiments } from "./experiments/registry";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { useSceneAccent } from "@/hooks/useSceneAccent";
 
 export default function PlaygroundScene() {
+  usePageMeta("Playground", "Small things built for the fun of building them.");
+  useSceneAccent("#a8c86b");
   const [activeId, setActiveId] = useState(experiments[0]?.id ?? null);
   const active = experiments.find((e) => e.id === activeId);
 

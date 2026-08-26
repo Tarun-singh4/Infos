@@ -2,6 +2,8 @@ import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { sendAiMessage } from "@/lib/aiClient";
 import { mapLocations } from "@/config/site";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { useSceneAccent } from "@/hooks/useSceneAccent";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -35,6 +37,9 @@ function resolveAction(action: string, target?: string): string | null {
 }
 
 export default function AICoreScene() {
+
+  usePageMeta("AI Core", "Ask the AI assistant about this portfolio.");
+   useSceneAccent("#7ba8d9");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);

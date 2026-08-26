@@ -17,12 +17,21 @@ import AdminLoginScene from "@/scenes/Admin/AdminLoginScene";
 import AdminDashboardScene from "@/scenes/Admin/AdminDashboardScene";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
+import { IntroOverlay } from "@/components/intro/IntroOverlay";
+
 export default function App() {
   return (
+     <ErrorBoundary>
     <SoundProvider>
       <BrowserRouter>
+         <IntroOverlay />
         <CustomCursor />
+        <a href="#main-content" className="skip-link">
+  Skip to content
+</a>
         <AccessibleNav />
+
         <SoundToggle />
         <SiteFooter />
         <PageTransition>
@@ -43,5 +52,6 @@ export default function App() {
         </PageTransition>
       </BrowserRouter>
     </SoundProvider>
+    </ErrorBoundary>
   );
 }

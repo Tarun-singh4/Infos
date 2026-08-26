@@ -1,8 +1,13 @@
 import { Link } from "react-router-dom";
 import { projects } from "@/data/projects";
 import { ImageWithFallback } from "@/components/media/ImageWithFallback";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { useSceneAccent } from "@/hooks/useSceneAccent";
 
 export default function LabScene() {
+  usePageMeta("Lab", "Projects, in the order they happened.");
+   useSceneAccent("#d97b66");
+   
   return (
     <main className="min-h-screen bg-base-bg text-base-text font-body pt-20 pb-24 px-6">
       <div className="max-w-3xl mx-auto">

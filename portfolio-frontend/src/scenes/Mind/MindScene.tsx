@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { skills } from "@/data/skills";
 import type { Skill, SkillCategory } from "@/types/content";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { useSceneAccent } from "@/hooks/useSceneAccent";
 
 const categoryLabels: Record<SkillCategory, string> = {
   frontend: "Frontend",
@@ -28,6 +30,9 @@ function ProficiencyDots({ level }: { level: Skill["proficiencyLevel"] }) {
 }
 
 export default function MindScene() {
+  usePageMeta("Mind", "Skills and technical knowledge, grouped by what they're for.");
+  useSceneAccent("#7fb8ad")
+
   const grouped = categoryOrder
     .map((cat) => ({ cat, items: skills.filter((s) => s.category === cat) }))
     .filter((g) => g.items.length > 0);

@@ -5,7 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { timeline } from "@/data/timeline";
 import { experience } from "@/data/experience";
 import type { TimelineMilestone } from "@/types/content";
-
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { useSceneAccent } from "@/hooks/useSceneAccent";
 gsap.registerPlugin(ScrollTrigger);
 const categoryLabel: Record<TimelineMilestone["category"], string> = {
   education: "Education",
@@ -13,10 +14,12 @@ const categoryLabel: Record<TimelineMilestone["category"], string> = {
   work: "Work",
   achievement: "Achievement",
   goal: "Goal",
+  experience: "Experience",
 };
 
 export default function JourneyScene() {
-
+usePageMeta("Journey", "The path so far — experience and milestones.");
+useSceneAccent("#a68fd9");
   const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {

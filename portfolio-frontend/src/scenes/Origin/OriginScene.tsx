@@ -2,8 +2,14 @@ import { Link } from "react-router-dom";
 import { personalInfo } from "@/data/personal";
 import { education } from "@/data/education";
 import { ImageWithFallback } from "@/components/media/ImageWithFallback";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { useSceneAccent } from "@/hooks/useSceneAccent";
+
 
 export default function OriginScene() {
+  usePageMeta("Origin", personalInfo.tagline);
+  useSceneAccent("#d9a066");
+
   return (
     <main className="min-h-screen bg-base-bg text-base-text font-body pt-20 pb-24 px-6 overflow-hidden">
       <div className="max-w-5xl mx-auto">

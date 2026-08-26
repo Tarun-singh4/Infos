@@ -2,6 +2,9 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { contactInfo } from "@/data/contact";
 import { submitContactForm } from "@/lib/contactClient";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { useSceneAccent } from "@/hooks/useSceneAccent";
+
 
 type Status = "idle" | "submitting" | "success" | "error";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,6 +19,8 @@ interface FormState {
 const initialForm: FormState = { name: "", email: "", subject: "", message: "" };
 
 export default function ContactHubScene() {
+   usePageMeta("Contact Hub", "Get in touch.");
+    useSceneAccent("#d9769a"); // rose
   const [form, setForm] = useState<FormState>(initialForm);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<Status>("idle");

@@ -18,8 +18,8 @@ export function PageTransition({ children }: { children: ReactNode }) {
   }, [location.pathname]);
 
   return (
-    <div ref={containerRef} key={location.pathname}>
-      {children}
-    </div>
+     <div ref={containerRef} id="main-content" key={location.pathname}>
+    {children}
+  </div>
   );
 }

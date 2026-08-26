@@ -54,7 +54,7 @@ export interface TimelineMilestone {
   id: string;
   title: string;
   date: string;
-  category: "education" | "project" | "work" | "achievement" | "goal";
+  category: "education" | "project" | "work" | "achievement" | "goal" | "experience";
   description: string;
   image?: string;
 }

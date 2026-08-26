@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+
 :root {
   --color-bg: #0a0a0a;
   --color-surface: #141414;
@@ -7,6 +8,7 @@
   --color-muted: #8a8a8a;
   --color-accent-primary: #d4d4d4;
   --color-accent-secondary: #8a8a8a;
+  --current-accent: var(--color-accent-primary);
 
   --font-display: system-ui, sans-serif;
   --font-body: system-ui, sans-serif;
@@ -27,11 +29,27 @@ html, body {
   padding: 0;
 }
 
-/* .custom-cursor-active,
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--color-text);
+  color: var(--color-bg);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+.custom-cursor-active,
 .custom-cursor-active * {
   cursor: none !important;
-} */
-/* 
+} 
+/*  
 html.custom-cursor-active {
   cursor: none;
 }
@@ -42,4 +60,4 @@ html.custom-cursor-active input,
 html.custom-cursor-active textarea,
 html.custom-cursor-active [role="tab"] {
   cursor: none;
-} */
+}  */

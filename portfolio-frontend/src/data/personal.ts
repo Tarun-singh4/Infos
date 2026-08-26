@@ -2,15 +2,15 @@ import type { PersonalInfo } from "@/types/content";
 
 // REPLACE_ME: edit these values with your real info.
 export const personalInfo: PersonalInfo = {
-  name: "YOUR_NAME",
-  tagline: "REPLACE_ME_TAGLINE",
-  introduction: "REPLACE_ME_INTRO",
-  location: "REPLACE_ME_LOCATION_OR_REMOVE",
-  currentGoals: ["REPLACE_ME_GOAL_1", "REPLACE_ME_GOAL_2"],
-  profileImage: "/assets/profile/PROFILE_IMAGE.jpg",
-  secondaryImage: "/assets/profile/PROFILE_IMAGE_SECONDARY.jpg",
+  name: "TARUN SINGH",
+  tagline: "FROM IDEAS TO INTERACTIVE EXPERIENCES.",
+  introduction: "I'm Tarun Singh, a developer from Delhi, India, focused on building interactive, responsive, and meaningful digital experiences. I enjoy turning ideas into real products—from polished interfaces and animations to full-stack applications with working backends.",
+  location: "Rohini Delhi, India",
+  currentGoals: ["Continuously improving my problem-solving and development skills", "Exploring interactive 3D, animation, and AI-powered experiences"],
+  profileImage: "/assets/profile/Profile_image.png",
+  secondaryImage: "/assets/profile/Secondary_image.jpg",
   socialLinks: [
-    { label: "GitHub", url: "https://github.com/REPLACE_ME", icon: "github" },
-    { label: "LinkedIn", url: "https://linkedin.com/in/REPLACE_ME", icon: "linkedin" },
+    { label: "GitHub", url: "https://github.com/Tarun-singh4", icon: "github" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/tarun-singh-aa71a032a/", icon: "linkedin" },
   ],
 };

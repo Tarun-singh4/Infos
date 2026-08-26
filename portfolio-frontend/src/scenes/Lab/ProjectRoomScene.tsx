@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { projects } from "@/data/projects";
 import { ImageWithFallback } from "@/components/media/ImageWithFallback";
 import { Suspense, lazy } from "react";
-
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const ProjectCenterpiece = lazy(() =>
   import("@/components/three/ProjectCenterpiece").then((m) => ({ default: m.ProjectCenterpiece }))
@@ -10,6 +10,11 @@ const ProjectCenterpiece = lazy(() =>
 export default function ProjectRoomScene() {
   const { id } = useParams<{ id: string }>();
   const project = projects.find((p) => p.id === id);
+
+  usePageMeta(project?.title ?? "Project not found", project?.tagline ?? "This project doesn't exist.");
+
+  
+  
 
   if (!project) {
     return (

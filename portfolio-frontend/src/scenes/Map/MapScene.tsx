@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
 import { mapLocations } from "@/config/site";
+import { usePageMeta } from "@/hooks/usePageMeta";
+
 
 // Nodes positioned radially, computed from index — add/remove a
 // location in config/site.ts and the map reflows automatically.
 export default function MapScene() {
+  usePageMeta("Home", "An interactive personal portfolio.");
   const radius = 240;
   const centerX = 320;
   const centerY = 320;

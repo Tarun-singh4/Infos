@@ -7,8 +7,7 @@ export function AccessibleNav() {
   return (
     <nav
       aria-label="Site sections"
-      className="fixed top-0 left-0 right-0 z-50 flex flex-wrap gap-x-4 gap-y-1 px-4 py-3 text-xs bg-base-bg/80 backdrop-blur-sm border-b border-base-surface"
-    >
+        className="fixed top-0 left-0 right-0 z-50 flex flex-wrap gap-x-3 gap-y-1 px-3 py-2.5 text-[11px] sm:gap-x-4 sm:px-4 sm:py-3 sm:text-xs bg-base-bg/80 backdrop-blur-sm border-b border-base-surface">
       {mapLocations.map((loc) => {
         const isActive = location.pathname === loc.route;
         return (

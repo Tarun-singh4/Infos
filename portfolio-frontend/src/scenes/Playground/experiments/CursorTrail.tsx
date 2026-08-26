@@ -1,8 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function CursorTrail() {
   const containerRef = useRef<HTMLDivElement>(null);
   const dotsRef = useRef<HTMLDivElement[]>([]);
+  const [hasTouched, setHasTouched] = useState(false);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -19,9 +20,19 @@ export function CursorTrail() {
 
     const positions = Array.from({ length: dotCount }, () => ({ x: 0, y: 0 }));
 
-    function handleMove(e: MouseEvent) {
+    function updateTarget(clientX: number, clientY: number) {
       const rect = container!.getBoundingClientRect();
-      positions[0] = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      positions[0] = { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function handleMove(e: MouseEvent) {
+      updateTarget(e.clientX, e.clientY);
+    }
+
+    function handleTouch(e: TouchEvent) {
+      setHasTouched(true);
+      const touch = e.touches[0];
+      if (touch) updateTarget(touch.clientX, touch.clientY);
     }
 
     let raf: number;
@@ -37,10 +48,12 @@ export function CursorTrail() {
     }
 
     container.addEventListener("mousemove", handleMove);
+    container.addEventListener("touchmove", handleTouch, { passive: true });
     raf = requestAnimationFrame(animate);
 
     return () => {
       container.removeEventListener("mousemove", handleMove);
+      container.removeEventListener("touchmove", handleTouch);
       cancelAnimationFrame(raf);
       dotsRef.current.forEach((dot) => dot.remove());
     };
@@ -50,10 +63,14 @@ export function CursorTrail() {
     <div
       ref={containerRef}
       className="relative h-64 border border-base-surface overflow-hidden"
-      aria-label="Move your pointer inside this box to see a trail effect"
+      aria-label={
+        hasTouched
+          ? "Drag your finger inside this box to see a trail effect"
+          : "Move your pointer inside this box to see a trail effect"
+      }
     >
-      <p className="absolute inset-0 flex items-center justify-center text-base-muted text-sm pointer-events-none">
-        Move your pointer here
+      <p className="absolute inset-0 flex items-center justify-center text-base-muted text-sm pointer-events-none text-center px-4">
+        {hasTouched ? "Drag your finger here" : "Move your pointer here"}
       </p>
     </div>
   );
