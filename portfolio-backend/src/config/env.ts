@@ -36,4 +36,5 @@ export const env = {
   adminInitialPassword: optional("ADMIN_INITIAL_PASSWORD"),
 
   loginRateLimitPer15Min: Number(required("LOGIN_RATE_LIMIT_PER_15_MIN", "10")),
+  contactFormRateLimitPerHour: Number(required("CONTACT_FORM_RATE_LIMIT_PER_HOUR", "5")),
 };
