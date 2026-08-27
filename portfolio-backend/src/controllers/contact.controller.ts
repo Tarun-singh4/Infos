@@ -3,7 +3,7 @@ import { z } from "zod";
 import { sendContactEmail } from "../services/email.service.js";
 import { ContactMessage } from "../models/ContactMessage.js";
 
-const contactSchema = z.object({
+export const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
   email: z.string().trim().toLowerCase().email("Enter a valid email address").max(200),
   subject: z.string().trim().min(1, "Subject is required").max(150),

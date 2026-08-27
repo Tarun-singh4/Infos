@@ -1,9 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { sendAiMessage } from "@/lib/aiClient";
-import { mapLocations } from "@/config/site";
+//import { mapLocations } from "@/config/site";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useSceneAccent } from "@/hooks/useSceneAccent";
+import { resolveAction } from "@/lib/resolveAiAction";
+
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -17,24 +19,24 @@ const SUGGESTED_QUESTIONS = [
   "How can I contact him?",
 ];
 
-function resolveAction(action: string, target?: string): string | null {
-  switch (action) {
-    case "navigate_to_location": {
-      const loc = mapLocations.find((l) => l.id === target);
-      return loc?.route ?? null;
-    }
-    case "open_project":
-      return target ? `/lab/${target}` : "/lab";
-    case "open_timeline":
-      return "/journey";
-    case "open_contact":
-      return "/contact";
-    case "open_skills":
-      return "/mind";
-    default:
-      return null;
-  }
-}
+// function resolveAction(action: string, target?: string): string | null {
+//   switch (action) {
+//     case "navigate_to_location": {
+//       const loc = mapLocations.find((l) => l.id === target);
+//       return loc?.route ?? null;
+//     }
+//     case "open_project":
+//       return target ? `/lab/${target}` : "/lab";
+//     case "open_timeline":
+//       return "/journey";
+//     case "open_contact":
+//       return "/contact";
+//     case "open_skills":
+//       return "/mind";
+//     default:
+//       return null;
+//   }
+// }
 
 export default function AICoreScene() {
 
