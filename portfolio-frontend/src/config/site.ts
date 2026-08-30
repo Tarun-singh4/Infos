@@ -16,7 +16,7 @@ export const mapLocations: MapLocation[] = [
 ];
 
 export const siteConfig = {
-  apiBaseUrl: "/api",
+  apiBaseUrl: import.meta.env.VITE_API_BASE_URL ?? "/api",
   enableSound: true,
   enableCustomCursor: true,
   enableIntro: true,

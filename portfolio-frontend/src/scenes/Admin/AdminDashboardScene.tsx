@@ -18,6 +18,7 @@ export default function AdminDashboardScene() {
   const [messages, setMessages] = useState<ContactMessageRecord[]>([]);
   const [stats, setStats] = useState({ total: 0, unread: 0 });
   const [filter, setFilter] = useState<"all" | "unread">("all");
+  const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,7 +38,7 @@ export default function AdminDashboardScene() {
         const me = await getCurrentAdmin();
         setAdminEmail(me.email);
         setLoadState("ready");
-        await loadMessages(filter);
+        
       } catch {
         setLoadState("unauthorized");
       }
@@ -90,6 +91,16 @@ export default function AdminDashboardScene() {
 
   const selected = messages.find((m) => m._id === selectedId) ?? null;
 
+  const searchLower = search.trim().toLowerCase();
+const visibleMessages = searchLower
+  ? messages.filter(
+      (m) =>
+        m.name.toLowerCase().includes(searchLower) ||
+        m.email.toLowerCase().includes(searchLower) ||
+        m.subject.toLowerCase().includes(searchLower)
+    )
+  : messages;
+
   return (
     <main className="min-h-screen bg-base-bg text-base-text font-body pt-10 pb-24 px-6">
       <div className="max-w-4xl mx-auto">
@@ -123,14 +134,27 @@ export default function AdminDashboardScene() {
               </button>
             ))}
           </div>
+          <div className="mb-6">
+  <label htmlFor="admin-search" className="sr-only">
+    Search messages
+  </label>
+  <input
+    id="admin-search"
+    type="text"
+    value={search}
+    onChange={(e) => setSearch(e.target.value)}
+    placeholder="Search by name, email, or subject…"
+    className="w-full max-w-sm bg-transparent border border-base-surface px-3 py-1.5 text-sm focus:outline-none focus:border-base-text"
+  />
+</div>
         </div>
 
         {error && <p role="alert" className="text-red-400 text-sm mb-4">{error}</p>}
 
         <div className="grid md:grid-cols-[1fr_1.2fr] gap-6">
           <ul className="divide-y divide-base-surface border-t border-b border-base-surface">
-            {messages.length === 0 && <li className="py-6 text-base-muted text-sm italic">No messages.</li>}
-            {messages.map((msg) => (
+            {visibleMessages.length === 0 && <li className="py-6 text-base-muted text-sm italic"> {search ? "No messages match your search." : "No messages."}</li>}
+            {visibleMessages.map((msg) => (
               <li key={msg._id}>
                 <button
                   onClick={() => setSelectedId(msg._id)}

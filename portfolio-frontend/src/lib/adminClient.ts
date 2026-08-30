@@ -66,3 +66,17 @@ export function setMessageRead(id: string, read: boolean) {
 export function deleteMessage(id: string) {
   return request<{ success: true }>(`/admin/messages/${id}`, { method: "DELETE" });
 }
+
+export function requestPasswordReset(email: string) {
+  return request<{ message: string }>("/auth/forgot-password", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+export function resetPassword(token: string, newPassword: string) {
+  return request<{ success: true }>("/auth/reset-password", {
+    method: "POST",
+    body: JSON.stringify({ token, newPassword }),
+  });
+}

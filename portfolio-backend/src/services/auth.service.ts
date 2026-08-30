@@ -2,9 +2,11 @@ import argon2 from "argon2";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
 import { User } from "../models/User.js";
+import { randomBytes, createHash } from "crypto";
+
 
 const SESSION_TTL = "7d";
-
+const RESET_TOKEN_TTL_MS = 30 * 60 * 1000; // 30 minutes
 export interface SessionPayload {
   userId: string;
   email: string;
@@ -42,6 +44,18 @@ export function verifySession(token: string): SessionPayload | null {
 //   await User.create({ email: env.adminEmail.toLowerCase(), passwordHash, role: "admin" });
 //   console.log(`[auth] created initial admin account for ${env.adminEmail}`);
 // }
+
+export function generateResetToken(): string {
+  return randomBytes(32).toString("hex");
+}
+
+export function hashResetToken(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
+
+export function resetTokenExpiry(): Date {
+  return new Date(Date.now() + RESET_TOKEN_TTL_MS);
+}
 
 export async function ensureAdminAccountExists(): Promise<void> {
   if (!env.adminEmail || !env.adminInitialPassword) return;

@@ -13,4 +13,5 @@ export const personalInfo: PersonalInfo = {
     { label: "GitHub", url: "https://github.com/Tarun-singh4", icon: "github" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/tarun-singh-aa71a032a/", icon: "linkedin" },
   ],
+  resumeUrl: "/assets/resume/RESUME.pdf",
 };

@@ -106,6 +106,16 @@ export default function OriginScene() {
                 </div>
               </div>
             )}
+            {personalInfo.resumeUrl && (
+  <a
+    href={personalInfo.resumeUrl}
+    download
+    className="inline-flex items-center gap-2 border border-base-surface px-4 py-2 text-sm hover:border-base-text focus:outline-none focus:border-base-text transition-colors w-fit"
+  >
+    <span aria-hidden="true">↓</span>
+    Download résumé
+  </a>
+)}
           </div>
         </div>
       </div>

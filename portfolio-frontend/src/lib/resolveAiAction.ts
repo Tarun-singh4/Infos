@@ -8,6 +8,8 @@ export function resolveAction(action: string, target?: string): string | null {
     }
     case "open_project":
       return target ? `/lab/${target}` : "/lab";
+    case "filter_projects":
+      return target ? `/lab?tech=${encodeURIComponent(target)}` : "/lab";  
     case "open_timeline":
       return "/journey";
     case "open_contact":

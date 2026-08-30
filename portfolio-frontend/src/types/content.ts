@@ -7,6 +7,7 @@ export interface PersonalInfo {
   profileImage: string;
   secondaryImage?: string;
   socialLinks: SocialLink[];
+  resumeUrl?: string;
 }
 
 export interface SocialLink {

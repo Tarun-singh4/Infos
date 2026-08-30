@@ -6,6 +6,8 @@ const userSchema = new Schema(
     passwordHash: { type: String, required: true },
     role: { type: String, enum: ["admin"], default: "admin" },
     lastLoginAt: { type: Date },
+    resetTokenHash: { type: String, select: false },
+resetTokenExpiresAt: { type: Date, select: false },
   },
   { timestamps: true }
 );

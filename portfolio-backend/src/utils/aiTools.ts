@@ -1,6 +1,7 @@
 export const ALLOWED_AI_ACTIONS = [
   "navigate_to_location",
   "open_project",
+   "filter_projects",
   "open_timeline",
   "open_contact",
   "open_skills",
